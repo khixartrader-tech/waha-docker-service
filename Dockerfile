@@ -1,5 +1,5 @@
-# Sahi official image name use karein
-FROM devwaha/waha-essential:latest
+# GitHub Container Registry se directly pull karein (Yeh fail nahi ho sakta)
+FROM ghcr.io/devwaha/waha:latest
 
 # Environment variables
 ENV PORT=10000
