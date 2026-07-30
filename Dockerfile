@@ -1,9 +1,13 @@
 FROM node:18-alpine
 
+# WAHA ke liye zaroori dependencies install karein
+RUN apk add --no-cache git chromium
+
 WORKDIR /app
 
-# System dependencies for minimal setup
-RUN apk add --no-cache git chromium
+# 1. Bhaari kaam BUILD phase mein hi karlein
+RUN git clone --depth=1 https://github.com/devwaha/waha.git .
+RUN npm install --production
 
 # Environment variables
 ENV PORT=3000
@@ -13,7 +17,5 @@ ENV WHATSAPP_DEFAULT_ENGINE=WEBJS
 
 EXPOSE 3000
 
-# Script to fetch and run dynamically to save build memory
-CMD git clone --depth=1 https://github.com/devwaha/waha.git . && \
-    npm install --production && \
-    npm run start:prod
+# 2. CMD ko bilkul light rakhein taake server foran start ho
+CMD ["npm", "run", "start:prod"]
