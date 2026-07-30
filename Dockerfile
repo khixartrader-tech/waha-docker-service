@@ -1,18 +1,19 @@
-# Step 1: Build stage using official Node
-FROM node:18-alpine AS builder
-WORKDIR /app
-RUN apk add --no-cache git
-RUN git clone https://github.com/devwaha/waha.git .
-RUN npm install && npm run build
-
-# Step 2: Production stage
 FROM node:18-alpine
-WORKDIR /app
-COPY --from=builder /app ./
-EXPOSE 3000
 
+WORKDIR /app
+
+# System dependencies for minimal setup
+RUN apk add --no-cache git chromium
+
+# Environment variables
 ENV PORT=3000
 ENV WAHA_DASHBOARD_USERNAME=admin
 ENV WAHA_DASHBOARD_PASSWORD=ITS_Secure_Pass_2026!
+ENV WHATSAPP_DEFAULT_ENGINE=WEBJS
 
-CMD ["npm", "run", "start:prod"]
+EXPOSE 3000
+
+# Script to fetch and run dynamically to save build memory
+CMD git clone --depth=1 https://github.com/devwaha/waha.git . && \
+    npm install --production && \
+    npm run start:prod
