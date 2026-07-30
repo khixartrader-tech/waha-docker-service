@@ -3,12 +3,12 @@ FROM node:18-alpine AS builder
 
 WORKDIR /app
 
-# Alpine packages (chromium lowercase mein)
+# Alpine packages jo build ke liye chahiye
 RUN apk add --no-cache git python3 make g++ chromium
 
-# WAHA code clone aur install
-RUN git clone --depth=1 https://github.com/devwaha/waha.git . && \
-    npm install --production
+# Git clone ke bajaye direct NPM se package install karein
+RUN npm init -y && \
+    npm install @devwaha/waha --production || npm install waha-essential --production || npm install waha --production
 
 # Stage 2: Final runner stage
 FROM node:18-alpine
@@ -26,4 +26,5 @@ ENV WHATSAPP_DEFAULT_ENGINE=NOWEB
 
 EXPOSE 10000
 
-CMD ["npm", "run", "start:prod"]
+# Agar module global/local install hai toh usko start karne ki command
+CMD ["npx", "waha", "start:prod"]
