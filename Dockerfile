@@ -1,0 +1,8 @@
+FROM devwaha/waha:latest
+
+# Dashboard details
+ENV WAHA_DASHBOARD_USERNAME=admin
+ENV WAHA_DASHBOARD_PASSWORD=ITS_Secure_Pass_2026!
+
+EXPOSE 3000
+ENV PORT=3000
